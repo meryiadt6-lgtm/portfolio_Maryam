@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amri Maryam — IA & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --ink: #0d0c0a;
+    --card: #ffffff;
+    --accent: #c4402a;
+    --accent2: #1a3a5c;
+    --accent3: #d4a843;
+    --muted: #8a8278;
+    --border: #e8e4de;
+    --soft: #f0ece5;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(250,248,245,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--accent);
+  }
+  .nav-links { display:flex; gap: 2.5rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1300px; margin: 0 auto;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-left { }
+
+  .hero-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    line-height: 1;
+    position: absolute;
+    top: 6rem; left: 2rem;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: slideIn 0.8s ease forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: slideIn 0.8s 0.1s ease both;
+  }
+  .name-line-1 { display:block; }
+  .name-line-2 {
+    display:block;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    animation: slideIn 0.8s 0.2s ease both;
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    animation: slideIn 0.8s 0.3s ease both;
+  }
+  .hero-tag {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 0.2rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .hero-tag.hot {
+    background: rgba(196,64,42,0.08);
+    border-color: rgba(196,64,42,0.2);
+    color: var(--accent);
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem;
+    animation: slideIn 0.8s 0.4s ease both;
+  }
+  .btn-main {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+    transition: all 0.2s;
+    border: 1px solid var(--ink);
+  }
+  .btn-main:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translate(-2px,-2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+    transform: translate(-2px,-2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  @keyframes slideIn {
+    from { opacity:0; transform:translateX(-20px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+
+  /* HERO RIGHT — 3D FLOATING CARDS */
+  .hero-right {
+    position: relative;
+    height: 500px;
+    animation: slideIn 0.8s 0.3s ease both;
+  }
+
+  .float-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.03);
+    transform-style: preserve-3d;
+  }
+
+  .float-card-main {
+    width: 280px;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotateX(5deg) rotateY(-8deg);
+    animation: floatMain 5s ease-in-out infinite;
+    z-index: 3;
+  }
+  @keyframes floatMain {
+    0%,100% { transform:translate(-50%,-50%) rotateX(5deg) rotateY(-8deg) translateY(0); }
+    50% { transform:translate(-50%,-50%) rotateX(-3deg) rotateY(8deg) translateY(-15px); }
+  }
+
+  .float-card-tl {
+    width: 180px;
+    top: 5%; left: 0;
+    animation: floatTL 5s 1s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes floatTL {
+    0%,100% { transform: rotateZ(-3deg) translateY(0); }
+    50% { transform: rotateZ(2deg) translateY(-10px); }
+  }
+
+  .float-card-br {
+    width: 200px;
+    bottom: 5%; right: 0;
+    animation: floatBR 5s 2s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes floatBR {
+    0%,100% { transform: rotateZ(2deg) translateY(0); }
+    50% { transform: rotateZ(-3deg) translateY(-12px); }
+  }
+
+  .float-card-tr {
+    width: 160px;
+    top: 8%; right: 5%;
+    animation: floatTR 5s 0.5s ease-in-out infinite;
+    z-index: 1;
+  }
+  @keyframes floatTR {
+    0%,100% { transform: rotateZ(5deg) translateY(0); }
+    50% { transform: rotateZ(-2deg) translateY(-8px); }
+  }
+
+  .fc-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .fc-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .fc-sub {
+    font-size: 0.6rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  .fc-list {
+    font-size: 0.62rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .fc-list span {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .fc-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0.6rem 0 0.2rem;
+    overflow: hidden;
+  }
+  .fc-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .fc-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.55rem;
+    color: var(--muted);
+  }
+  .fc-avatar {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.8rem;
+  }
+
+  /* SECTION LAYOUT */
+  section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: baseline;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  /* SKILLS */
+  .skills-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-block {
+    background: var(--card);
+    padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .skill-block:hover {
+    background: var(--soft);
+  }
+  .skill-block-icon { font-size: 1.5rem; margin-bottom: 0.8rem; }
+  .skill-block-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .skill-block-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .skill-block-items {
+    font-size: 0.65rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 0; }
+  .project-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .project-row:hover { background: var(--soft); padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem; }
+  .project-row-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--border);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .project-row-body { }
+  .project-row-type {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .project-row-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .project-row-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+  .project-row-tags {
+    display: flex; flex-wrap: wrap; gap: 0.3rem;
+    margin-top: 0.8rem;
+  }
+  .ptag {
+    font-size: 0.58rem;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+    color: var(--muted);
+  }
+  .project-row-arrow {
+    font-size: 1.2rem;
+    color: var(--border);
+    align-self: center;
+    transition: all 0.2s;
+  }
+  .project-row:hover .project-row-arrow { color: var(--accent); transform: translate(4px,-4px); }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .edu-card:hover {
+    transform: translate(-3px,-3px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .edu-card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--accent);
+  }
+  .edu-year {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .edu-school {
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .edu-desc {
+    font-size: 0.68rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-big-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .contact-big-text em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .contact-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .contact-items {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .contact-item:hover {
+    transform: translate(-3px,-3px);
+    box-shadow: 4px 4px 0 var(--ink);
+    border-color: var(--ink);
+  }
+  .ci-icon {
+    width: 32px; height: 32px;
+    background: var(--soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .ci-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .ci-value { font-size: 0.75rem; }
+
+  /* STATS SIDEBAR */
+  .stats-sidebar {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .stat-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-sub { font-size: 0.65rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .skills-masonry { grid-template-columns: 1fr 1fr; }
+    .project-row { grid-template-columns: 50px 1fr; }
+    .project-row-arrow { display:none; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+  }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(25px); transition: all 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Maryam.</div>
+  <div class="nav-links">
+    <a href="#skills">Compétences</a>
+    <a href="#projects">Projets</a>
+    <a href="#education">Formation</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="position:relative;">
+  <div class="hero-number" aria-hidden="true">AI</div>
+
+  <div class="hero-left" style="position:relative; z-index:1;">
+    <div class="hero-eyebrow">Étudiante ingénieure · ENSAM Meknès</div>
+    <h1>
+      <span class="name-line-1">Amri</span>
+      <span class="name-line-2">Maryam</span>
+    </h1>
+    <p class="hero-subtitle">
+      Spécialisée en Intelligence Artificielle et Data Science.
+      Passionnée par le deep learning, la computer vision et
+      le traitement du langage naturel.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag hot">Python</span>
+      <span class="hero-tag hot">Deep Learning</span>
+      <span class="hero-tag hot">NLP</span>
+      <span class="hero-tag">TensorFlow</span>
+      <span class="hero-tag">PyTorch</span>
+      <span class="hero-tag">Computer Vision</span>
+      <span class="hero-tag">YOLO</span>
+      <span class="hero-tag">SQL</span>
+    </div>
+    <div class="hero-actions">
+      <a href="mailto:amrimaryam780@gmail.com" class="btn-main">Me contacter</a>
+      <a href="https://www.linkedin.com/in/maryam-amri-31987034b" class="btn-outline" target="_blank">LinkedIn →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Main card -->
+    <div class="float-card float-card-main">
+      <div class="fc-avatar">AM</div>
+      <div class="fc-label">Ingénieure IA</div>
+      <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; margin-bottom:0.3rem;">Amri Maryam</div>
+      <div style="font-size:0.62rem; color:var(--muted); margin-bottom:1rem;">ENSAM Meknès · AI & Data Science</div>
+      <div class="fc-bar"><div class="fc-bar-fill" style="width:90%"></div></div>
+      <div class="fc-bar-label"><span>Python / ML</span><span>Expert</span></div>
+      <div class="fc-bar" style="margin-top:0.6rem;"><div class="fc-bar-fill" style="width:85%; background:var(--accent2)"></div></div>
+      <div class="fc-bar-label"><span>Deep Learning</span><span>Avancé</span></div>
+      <div class="fc-bar" style="margin-top:0.6rem;"><div class="fc-bar-fill" style="width:80%; background:var(--accent3)"></div></div>
+      <div class="fc-bar-label"><span>NLP / Vision</span><span>Avancé</span></div>
+    </div>
+
+    <!-- Top left -->
+    <div class="float-card float-card-tl">
+      <div class="fc-label">Projets IA</div>
+      <div class="fc-value">9+</div>
+      <div class="fc-sub">Académiques & personnels</div>
+    </div>
+
+    <!-- Top right -->
+    <div class="float-card float-card-tr">
+      <div class="fc-label">Langages</div>
+      <div class="fc-list">
+        <div><span>Python</span> · R</div>
+        <div><span>Julia</span> · Java</div>
+        <div><span>SQL</span> · JS</div>
+      </div>
+    </div>
+
+    <!-- Bottom right -->
+    <div class="float-card float-card-br">
+      <div class="fc-label">Disponibilité</div>
+      <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse2 2s infinite;"></div>
+        <div style="font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;">Stage</div>
+      </div>
+      <div class="fc-sub">Meknès, Maroc<br>Télétravail accepté</div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes pulse2 {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.5;transform:scale(1.4)}
+}
+</style>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-num">01</div>
+    <h2 class="section-title">Compétences<br>Techniques</h2>
+  </div>
+  <div class="skills-masonry reveal">
+    <div class="skill-block">
+      <div class="skill-block-icon">🐍</div>
+      <div class="skill-block-cat">Langages</div>
+      <div class="skill-block-name">Programmation</div>
+      <div class="skill-block-items">Python · R · SQL · Julia · Java<br>HTML · CSS · JavaScript · PHP<br>Streamlit</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">🧠</div>
+      <div class="skill-block-cat">IA / ML</div>
+      <div class="skill-block-name">Machine Learning</div>
+      <div class="skill-block-items">Scikit-learn · TensorFlow<br>PyTorch · Keras<br>Régression · Classification · Clustering</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">👁️</div>
+      <div class="skill-block-cat">Deep Learning</div>
+      <div class="skill-block-name">Vision & NLP</div>
+      <div class="skill-block-items">YOLO · Faster R-CNN · DeepSort<br>CNN · RNN · LSTM<br>NLP · Transformers · EEG/EMG</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">📊</div>
+      <div class="skill-block-cat">Visualisation</div>
+      <div class="skill-block-name">Data & Analyse</div>
+      <div class="skill-block-items">Tableau · Power BI<br>Matplotlib · Seaborn<br>Pandas · NumPy · PCA</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">🌐</div>
+      <div class="skill-block-cat">Web</div>
+      <div class="skill-block-name">Développement Web</div>
+      <div class="skill-block-items">HTML · CSS · JavaScript · PHP<br>Streamlit<br>MySQL · SQL</div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">⚙️</div>
+      <div class="skill-block-cat">Outils</div>
+      <div class="skill-block-name">Environnements</div>
+      <div class="skill-block-items">Git · Jupyter · Google Colab<br>MATLAB · VS Code<br>Linux · RStudio</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-num">02</div>
+    <h2 class="section-title">Projets<br>Académiques</h2>
+  </div>
+  <div class="projects-list reveal">
+    <div class="project-row">
+      <div class="project-row-num">01</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Computer Vision · Temps Réel</div>
+        <div class="project-row-title">Détection d'instruments chirurgicaux</div>
+        <div class="project-row-desc">Système de détection et suivi en temps réel d'instruments chirurgicaux pour prévenir leur oubli dans le corps du patient. Validé par des experts médicaux.</div>
+        <div class="project-row-tags">
+          <span class="ptag">YOLO</span><span class="ptag">Faster R-CNN</span>
+          <span class="ptag">DeepSort</span><span class="ptag">Python</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+    <div class="project-row">
+      <div class="project-row-num">02</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Deep Learning · Biosignaux</div>
+        <div class="project-row-title">Prédiction de troubles du sommeil (EEG/EMG)</div>
+        <div class="project-row-desc">Modèle de deep learning pour la détection en temps réel des troubles du sommeil à partir de séries temporelles EEG et EMG. Architecture CNN/LSTM.</div>
+        <div class="project-row-tags">
+          <span class="ptag">CNN</span><span class="ptag">LSTM</span>
+          <span class="ptag">EEG/EMG</span><span class="ptag">TensorFlow</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+    <div class="project-row">
+      <div class="project-row-num">03</div>
+      <div class="project-row-body">
+        <div class="project-row-type">NLP · Traitement du Langage</div>
+        <div class="project-row-title">Analyse du sommeil par NLP</div>
+        <div class="project-row-desc">Modèle NLP pour analyser et classifier les troubles du sommeil à partir de descriptions textuelles fournies par les patients.</div>
+        <div class="project-row-tags">
+          <span class="ptag">NLP</span><span class="ptag">PyTorch</span>
+          <span class="ptag">Classification</span><span class="ptag">Python</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+    <div class="project-row">
+      <div class="project-row-num">04</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Machine Learning · Application</div>
+        <div class="project-row-title">Application MATLAB — Classification & PCA</div>
+        <div class="project-row-desc">Interface interactive en MATLAB pour la classification, la régression et l'analyse PCA de données. Réseau de neurones from scratch avec rétropropagation.</div>
+        <div class="project-row-tags">
+          <span class="ptag">MATLAB</span><span class="ptag">PCA</span>
+          <span class="ptag">Neural Network</span><span class="ptag">GUI</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+    <div class="project-row">
+      <div class="project-row-num">05</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Full-Stack · E-commerce</div>
+        <div class="project-row-title">Catalogue e-commerce dynamique</div>
+        <div class="project-row-desc">Interface responsive et back-end pour la gestion des produits, utilisateurs et commandes via une base de données SQL. Développé en HTML/CSS/JS/PHP.</div>
+        <div class="project-row-tags">
+          <span class="ptag">HTML/CSS</span><span class="ptag">JavaScript</span>
+          <span class="ptag">PHP</span><span class="ptag">SQL</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-row-num">06</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Machine Learning · From Scratch</div>
+        <div class="project-row-title">Implémentation M5P from Scratch</div>
+        <div class="project-row-desc">Implémentation complète de l'algorithme M5P (arbre de décision à feuilles de régression linéaire) depuis zéro en Python, sans librairie ML. Comprend la construction de l'arbre, la simplification des modèles linéaires aux feuilles et la validation croisée sur jeux de données réels.</div>
+        <div class="project-row-tags">
+          <span class="ptag">Python</span><span class="ptag">M5P</span>
+          <span class="ptag">Arbres de décision</span><span class="ptag">Régression</span>
+          <span class="ptag">From Scratch</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-row-num">07</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Deep Reinforcement Learning · Finance</div>
+        <div class="project-row-title">Optimisation de la Structure du Capital (DRL)</div>
+        <div class="project-row-desc">Modélisation de l'optimisation de la structure de capital des entreprises via des agents de Deep Reinforcement Learning. Comparaison de trois algorithmes — DQN, PPO et SAC — pour maximiser la valeur actionnariale tout en minimisant le coût du capital. Environnement personnalisé simulant les décisions financières d'entreprise.</div>
+        <div class="project-row-tags">
+          <span class="ptag">DQN</span><span class="ptag">PPO</span>
+          <span class="ptag">SAC</span><span class="ptag">Reinforcement Learning</span>
+          <span class="ptag">Python</span><span class="ptag">Finance</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-row-num">08</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Full-Stack · Java · Gestion</div>
+        <div class="project-row-title">Application Web de Gestion Scolaire</div>
+        <div class="project-row-desc">Application web complète de gestion scolaire développée en Java (Spring Boot / Servlets). Gestion des étudiants, enseignants, notes, emplois du temps et résultats. Interface web dynamique avec authentification par rôle (admin, enseignant, étudiant) et base de données relationnelle.</div>
+        <div class="project-row-tags">
+          <span class="ptag">Java</span><span class="ptag">Spring Boot</span>
+          <span class="ptag">MySQL</span><span class="ptag">HTML/CSS</span>
+          <span class="ptag">MVC</span><span class="ptag">Auth</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-row-num">09</div>
+      <div class="project-row-body">
+        <div class="project-row-type">Computer Vision · Contrôle Qualité · XAI</div>
+        <div class="project-row-title">Détection et Explication des Défauts de Soudure par Radiographie</div>
+        <div class="project-row-desc">Système de détection automatique des défauts internes des produits de soudure à partir d'images radiographiques (rayons X). Modèle CNN entraîné sur des radiographies industrielles pour identifier porosités, inclusions et fissures. Intégration de techniques d'explicabilité (Grad-CAM, LIME) pour visualiser les zones de défaut et justifier les décisions du modèle.</div>
+        <div class="project-row-tags">
+          <span class="ptag">CNN</span><span class="ptag">Computer Vision</span>
+          <span class="ptag">Radiographie</span><span class="ptag">Grad-CAM</span>
+          <span class="ptag">XAI</span><span class="ptag">PyTorch</span>
+          <span class="ptag">Contrôle qualité</span>
+        </div>
+      </div>
+      <div class="project-row-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Formation</h2>
+  </div>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-card-accent"></div>
+      <div class="edu-year">2024 — Présent</div>
+      <div class="edu-degree">Ingénierie — IA & Data Science</div>
+      <div class="edu-school">ENSAM Meknès · Meknès, Maroc</div>
+      <div class="edu-desc">Spécialisation en Intelligence Artificielle, Data Science, Deep Learning et Computer Vision. Co-fondatrice d'AutomIA.</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-card-accent" style="background:var(--accent2)"></div>
+      <div class="edu-year">2022 — 2024</div>
+      <div class="edu-degree">DEUST — Sciences & Technologies</div>
+      <div class="edu-school">FST Fès · Fès, Maroc</div>
+      <div class="edu-desc">Diplôme d'Études Universitaires Scientifiques et Techniques. Fondements mathématiques, algorithmique et bases de la programmation.</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-card-accent" style="background:var(--accent3)"></div>
+      <div class="edu-year">Langues</div>
+      <div class="edu-degree">Compétences linguistiques</div>
+      <div class="edu-school">Arabe · Français · Anglais</div>
+      <div class="edu-desc">Arabe natif — Français courant — Anglais intermédiaire (amélioration continue).</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-card-accent" style="background:var(--accent)"></div>
+      <div class="edu-year">Co-fondatrice</div>
+      <div class="edu-degree">AutomIA</div>
+      <div class="edu-school">Agence d'automatisation IA · Meknès</div>
+      <div class="edu-desc">Co-fondatrice d'une agence d'automatisation intelligente pour les PME marocaines. Business plan 2026–2029.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <div class="section-num">04</div>
+    <h2 class="section-title">Certifications</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border);" class="reveal">
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#e8f0fe;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">📊</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Google</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Google Analytics Certification</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">Délivré le 12 août 2025 · Expire août 2026</div>
+      <div style="font-size:0.6rem;color:var(--muted);">ID : 157959924</div>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#f3e8ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">📈</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Coursera · Project Network</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Business Analysis & Process Management</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">13 août 2025</div>
+      <a href="https://coursera.org/verify/2QGNFT3Q7L7N" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#fce8e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🤖</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Coursera · Project Network</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Create a Lead Generation Messenger Chatbot (Chatfuel)</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">11 août 2025</div>
+      <a href="https://coursera.org/verify/OGU38W066MAD" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#e8f4fd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🔒</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">IBM SkillsBuild</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Getting Started with Cybersecurity</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">14 août 2025</div>
+      <a href="https://www.credly.com/badges/a4823633-7e57-4932-a5c2-97742e1939aa" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#e8f4fd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🛡️</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">IBM SkillsBuild</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Cybersecurity Fundamentals</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">15 août 2025</div>
+      <a href="https://www.credly.com/badges/2325e0ce-75bc-4baf-970d-86df1eb3883f" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#e8f4fd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🧠</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">IBM SkillsBuild</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Building AI Solutions — Advanced Algorithms & Open Source Frameworks</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">15 août 2025</div>
+      <a href="https://www.credly.com/badges/7142c2f1-df90-4532-af67-372abcc593b7" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#e8f0fe;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">📍</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Coursera · Project Network</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Object Localization with TensorFlow</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">2 août 2025</div>
+      <a href="https://coursera.org/verify/T6Z3K6Y853C8" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#e8f0fe;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">☁️</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Microsoft · Coursera</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Build a Computer Vision App with Azure Cognitive Services</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">5 août 2025</div>
+      <a href="https://coursera.org/verify/BYB4G7JTFFGM" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#fef9e7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🎬</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Coursera · Project Network</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Créer une présentation animée avec Powtoon</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">2 août 2025</div>
+      <a href="https://coursera.org/verify/FABLKUHC6C6G" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+    <div style="background:var(--card); padding:1.5rem; transition:background 0.2s;" onmouseover="this.style.background='var(--soft)'" onmouseout="this.style.background='var(--card)'">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <div style="width:36px;height:36px;background:#e6f4ea;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🔍</div>
+        <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Coursera · Project Network</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;">Increase SEO Traffic with WordPress</div>
+      <div style="font-size:0.62rem;color:var(--muted);margin-bottom:0.6rem;">11 août 2025</div>
+      <a href="https://coursera.org/verify/QZP104239FMS" target="_blank" style="font-size:0.6rem;color:var(--accent);text-decoration:none;">Vérifier →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-num">05</div>
+    <h2 class="section-title">Contact</h2>
+  </div>
+  <div class="contact-layout reveal">
+    <div>
+      <div class="contact-big-text">
+        Travaillons<br><em>ensemble.</em>
+      </div>
+      <p class="contact-desc">
+        Étudiante ingénieure en IA & Data Science à l'ENSAM Meknès.
+        Co-fondatrice d'AutomIA. Basée à Meknès, Maroc. Ouverte au télétravail.
+      </p>
+      <div class="contact-items">
+        <a href="mailto:amrimaryam780@gmail.com" class="contact-item">
+          <div class="ci-icon">✉</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">amrimaryam780@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:0693192322" class="contact-item">
+          <div class="ci-icon">📱</div>
+          <div>
+            <div class="ci-label">Téléphone</div>
+            <div class="ci-value">0693192322</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/maryam-amri-31987034b" class="contact-item" target="_blank">
+          <div class="ci-icon">in</div>
+          <div>
+            <div class="ci-label">LinkedIn</div>
+            <div class="ci-value">linkedin.com/in/maryam-amri-31987034b</div>
+          </div>
+        </a>
+        <a href="#" class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Localisation</div>
+            <div class="ci-value">Narjiss, Fès — Meknès, Maroc</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="stats-sidebar">
+      <div class="stat-block">
+        <div class="stat-label">Projets réalisés</div>
+        <div class="stat-value">9+</div>
+        <div class="stat-sub">IA, Deep Learning, Web</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Certifications</div>
+        <div class="stat-value">10+</div>
+        <div class="stat-sub">Google · IBM · Microsoft · Coursera</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Spécialité</div>
+        <div class="stat-value" style="font-size:1.6rem;">IA &<br>Data</div>
+        <div class="stat-sub">ENSAM Meknès</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Amri Maryam</span>
+  <span>ENSAM Meknès · IA & Data Science</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.08});
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
